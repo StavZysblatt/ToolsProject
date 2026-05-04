@@ -38,7 +38,7 @@ async def delete_session(session_id: UUID) -> Session:
         {"$set": {"deleted": True}}
     )
 
-    if result.modified_count == 0: #The amount of documents that were modified
+    if result.matched_count == 0: #The amount of documents that were modified
         raise HTTPException(status_code=404, detail="Session not found")
     
     deleted = collection.find_one({"id": sid})
